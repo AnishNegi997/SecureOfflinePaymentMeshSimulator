@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Offline Payment Mesh Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Secure Offline Payment Mesh Simulator</h1>
+
+    <p class="small">
+        Simulate encrypted payment packets travelling through virtual
+        devices until an internet-connected bridge reaches the backend.
+    </p>
+
+    <!-- DEMO CONTROLS -->
+
+    <div class="controls">
+
+        <h3>Demo Flow</h3>
+
+        <div class="step">
+
+            <span class="step-num">1</span>
+            <strong>Compose Payment</strong>
+
+            <div class="payment-form">
+
+                <select id="senderVpa" onchange="updateReceiverOptions()"></select>
+
+                <span>→</span>
+
+                <select id="receiverVpa"></select>
+
+                <label for="amount">₹</label>
+                <input id="amount" type="number" value="500" min="1">
+
+                <label for="pin">PIN</label>
+                <input id="pin" type="password" maxlength="6">
+
+                <button onclick="sendPayment()">
+                    Inject into Mesh
+                </button>
+
+            </div>
+
+            <p id="result"></p>
+
+        </div>
+
+        <div class="step">
+
+            <span class="step-num">2</span>
+            <strong>Gossip</strong>
+
+            <p class="small">
+                Broadcast packets between virtual devices.
+            </p>
+
+            <button class="secondary" onclick="runGossip()">
+                Run Gossip Round
+            </button>
+
+        </div>
+
+        <div class="step">
+
+            <span class="step-num">3</span>
+            <strong>Bridge Upload</strong>
+
+            <p class="small">
+                Internet-connected devices upload encrypted packets.
+            </p>
+
+            <button class="secondary" onclick="flushBridges()">
+                Bridges Upload to Backend
+            </button>
+
+        </div>
+
+        <button class="danger" onclick="resetMesh()">
+            Reset Mesh + Cache
+        </button>
+
+    </div>
+
+
+    <!-- MESH DEVICES + IDEMPOTENCY -->
+
+    <div class="dashboard">
+
+        <div class="card">
+
+            <h2>Mesh Devices</h2>
+
+            <div id="devices"></div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Idempotency Monitor</h2>
+
+            <p>
+                Unique Claimed Packet Hashes:
+                <strong id="cacheSize">0</strong>
+            </p>
+
+            <p>
+                Last Bridge Upload Attempts:
+                <strong id="uploadCount">0</strong>
+            </p>
+
+            <h3>Bridge Upload Results</h3>
+
+            <div id="uploadResults">
+                No uploads yet.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACCOUNTS -->
+
+    <div class="card">
+
+        <h2>Account Balances</h2>
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>VPA</th>
+                <th>Holder</th>
+                <th>Balance</th>
+            </tr>
+            </thead>
+
+            <tbody id="accounts"></tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- TRANSACTIONS -->
+
+    <div class="card">
+
+        <h2>Transaction Ledger</h2>
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Bridge</th>
+                <th>Hops</th>
+                <th>Settled</th>
+            </tr>
+            </thead>
+
+            <tbody id="transactions"></tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- ACTIVITY LOG -->
+
+    <div class="card">
+
+        <h2>Activity Log</h2>
+
+        <div id="log"></div>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
